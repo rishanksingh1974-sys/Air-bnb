@@ -1,8 +1,14 @@
+if(process.env.NODE_ENV !="production"){
+require('dotenv').config();
+}
+
+
 const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
 const path = require("path");
 const methodOverride = require("method-override");
+const { MongoStore } = require("connect-mongo");
 const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
 const listingRouter=require("./routes/listing.js")
@@ -13,8 +19,11 @@ const passport=require("passport");
 const LocalStrategy=require("passport-local");
 const User=require("./models/user.js");
 const userRouter=require("./routes/user.js");
+let dbUrl=process.env.ATLASDB_URL;
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 async function main() {
-    await mongoose.connect('mongodb://127.0.0.1:27017/wanderlust');
+    await mongoose.connect(dbUrl);
 }
 
 main().then(() => {
@@ -31,9 +40,20 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
 
+const store=MongoStore.create({ 
+    mongoUrl:dbUrl,
+    crypto:{
+        secret:process.env.SECRET,
+    },
+    touchAfter:24*3600,
 
+ });
+ store.on("error",()=>{
+    console.log("ERROR IN MONGO-STORE",err);
+ });
 const sessionOptions={
-    secret:"mysupersecret",
+    store,
+    secret:process.env.SECRET,
     resave:false,
     saveUninitialized:true,
     cookie:{

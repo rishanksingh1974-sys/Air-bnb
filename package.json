@@ -1,4 +1,6 @@
-{
+{"engine":{
+  "node":"24.18.1"
+},
   "name": "air-bnb",
   "version": "1.0.0",
   "description": "It is a website for tourist place booking",
@@ -19,8 +21,12 @@
   },
   "homepage": "https://github.com/rishanksingh1974-sys/Air-bnb#readme",
   "dependencies": {
+    "@mapbox/mapbox-sdk": "^0.16.2",
+    "cloudinary": "^1.41.3",
     "connect-flash": "^0.1.1",
+    "connect-mongo": "^6.0.0",
     "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
     "ejs": "^6.0.1",
     "ejs-mate": "^4.0.0",
     "express": "^5.2.1",
@@ -28,6 +34,8 @@
     "joi": "^18.2.9",
     "method-override": "^3.0.0",
     "mongoose": "^9.10.1",
+    "multer": "^2.5.0",
+    "multer-storage-cloudinary": "^4.0.0",
     "passport": "^0.7.0",
     "passport-local": "^1.0.0",
     "passport-local-mongoose": "^9.2.1"
